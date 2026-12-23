@@ -1,0 +1,53 @@
+{
+  "title": "Learning Passport",
+  "words": "Earned ink",
+  "what": [
+    "A passport you fill by showing what you can do.",
+    "Press a stamp, solve fresh challenges until you are three ahead, and the ink is yours.",
+    "Each stamp holds the whole test, so anyone can run it again."
+  ],
+  "use": [
+    "Prove a skill to someone who knows nothing about it.",
+    "Find your level in maths, Python, chess, paper folding, playing by ear and the world map.",
+    "Watch how a wrong answer should have gone, as a picture.",
+    "Try to fake a stamp and see what breaks."
+  ],
+  "built": [
+    "Six challenge makers that never run out, each with its own engine: a small Python, a chess rule book, a folding sheet, a piano, a world map and a maths marker.",
+    "A stamp that stores the seed, the answers and the times, but never a score. Checking it means marking the test again.",
+    "A live check: someone else's device picks new challenges on the spot, you solve them in front of that person, and they sign.",
+    "One signature that covers both the QR code and an Open Badges 3.0 file.",
+    "9,000 programs gave the same output here and in real Python. 300 of 300 QR codes were read back by a different reader."
+  ],
+  "stack": [
+    { "name": "JavaScript modules", "why": "The whole thing is plain files. No build step, no server, no account." },
+    { "name": "Ed25519 and SHA-256", "why": "They seal a stamp so that one changed byte breaks it." },
+    { "name": "Canvas and SVG", "why": "They draw the ink, the folding paper, the chess pieces and the map." },
+    { "name": "Web Audio", "why": "It plays the piano without any recordings." }
+  ],
+  "research": [
+    { "text": "Turing added up evidence step by step in the war. A stamp counts the same way.", "source": "I. J. Good, 1979", "url": "https://jhanley.biostat.mcgill.ca/bios601/CandH-ch0102/GoodOnTuring.pdf" },
+    { "text": "No other rule this accurate needs fewer questions on average.", "source": "MIT notes on Wald's sequential test", "url": "https://dspace.mit.edu/bitstream/handle/1721.1/103814/18-466-spring-2003/contents/lecture-notes/c1s5.pdf" },
+    { "text": "954 people retook a home test while someone watched. 13.8% were flagged.", "source": "Aguado and others, 2018", "url": "https://personal.unizar.es/barrada/papers/18_SJP_Aguado.pdf" },
+    { "text": "900 chess positions with difficulty ratings from real players.", "source": "Lichess puzzles", "url": "https://huggingface.co/datasets/Lichess/chess-puzzles" },
+    { "text": "The badge file follows this way of signing.", "source": "W3C Data Integrity EdDSA", "url": "https://www.w3.org/TR/2025/PR-vc-di-eddsa-20250320/" }
+  ],
+  "limits": [
+    "It can't tell who was typing or whether they had help. That is why someone should watch.",
+    "Only the chess levels come from real people. The other five are my own ordering, not yet tried on anyone.",
+    "It is good at catching bluffers and rough on the exact level. In simulation it lands within one level 86% to 99% of the time, more often too high than too low.",
+    "Two people can lie together. Ask again yourself."
+  ],
+  "know": [
+    "A home test score proves little until someone watches you do it again.",
+    "About five quick questions expose most bluffers, even if you know nothing about the subject.",
+    "Alan Turing's team counted evidence the same way to read enemy messages, one small step at a time."
+  ],
+  "pictures": [
+    { "src": "shots/page.jpg", "say": "Stamp yourself." },
+    { "src": "shots/chess.jpg", "say": "Now earn it." },
+    { "src": "shots/fold.jpg", "say": "Wrong? Watch it unfold." },
+    { "src": "shots/lamp.jpg", "say": "The test, hidden in the ink." },
+    { "src": "shots/bluff.jpg", "say": "Real or bluffing?" }
+  ]
+}

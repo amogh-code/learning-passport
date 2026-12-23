@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" class="covered">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learning Passport</title>
+<meta name="description" content="A passport you fill by showing what you can do: maths, code, chess, folding, ear, map. Each stamp carries its whole test, so anyone can run it again.">
+<meta name="theme-color" content="#7A0C35">
+<meta property="og:title" content="Learning Passport">
+<meta property="og:description" content="Anyone can stamp a passport. Earn the ink.">
+<meta property="og:image" content="https://amogh-code.github.io/learning-passport/shots/page.jpg">
+<meta property="og:url" content="https://amogh-code.github.io/learning-passport/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/fonts/sofia-condensed.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div id="cover" role="dialog" aria-label="Start">
+  <div class="leaf">
+    <button id="skip" type="button" data-touch hidden>Skip</button>
+    <div class="front">
+      <h1 class="foil">A passport you fill by showing what you can do.</h1>
+      <p class="take">A certificate says you passed once. A stamp can be asked again.</p>
+    </div>
+    <ol class="plates">
+      <li><svg viewBox="26 0 108 114" aria-hidden="true"><circle class="dash" cx="80" cy="84" r="24"/><circle class="print" cx="80" cy="84" r="24"/><path class="print" d="M80 73a7 7 0 1 1 3 10l-3 3v3M80 95v.1"/><g class="hand"><path class="fill" d="M80 6c-12 0-17 9-15 19 1 8 8 10 9 18v8h12v-8c1-8 8-10 9-18 2-10-3-19-15-19ZM54 51h52v13H54Z"/></g></svg>Press a stamp.</li>
+      <li><svg viewBox="26 4 110 112" aria-hidden="true"><rect class="line" x="30" y="22" width="60" height="76" rx="8"/><path class="line sum" d="M44 46h12M50 40v12M64 46h14M44 66h34M44 80h20"/><g class="pips"><circle cx="122" cy="86" r="10"/><circle cx="122" cy="60" r="10"/><circle cx="122" cy="34" r="10"/><circle class="p p1" cx="122" cy="86" r="10"/><circle class="p p2" cx="122" cy="60" r="10"/><circle class="p p3" cx="122" cy="34" r="10"/></g></svg>Solve until you're three ahead.</li>
+      <li><svg viewBox="26 4 108 112" aria-hidden="true"><rect class="line" x="52" y="10" width="56" height="100" rx="9"/><path class="fill" d="M62 34h14v14H62ZM84 34h14v14H84ZM62 56h14v14H62ZM84 56h6v6h-6ZM92 64h6v6h-6Z"/><path class="line beam" d="M44 52h72"/><path class="line ok" d="M66 90l9 8 18-18"/></svg>Let anyone check it.</li>
+    </ol>
+    <div class="begin">
+      <button id="start" type="button" data-touch onclick="window.early = true">Start</button>
+      <p id="gain">You leave with a signed stamp for what you can really do.</p>
+      <noscript><p>This needs JavaScript. Turn it on and reload.</p></noscript>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section id="page" aria-label="Your passport page">
+    <nav>
+      <a href="how.html" data-touch>How it works</a>
+      <button id="sound" type="button" data-touch aria-pressed="false" aria-label="Sound is off"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="box" d="M3 9v6h4l6 5V4L7 9Z"/><path class="on" d="M16.500 8.500q3 3.500 0 7M19 6q5.500 6 0 12"/><path class="off" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button>
+    </nav>
+    <h2 id="call">Stamp yourself.</h2>
+    <div id="slots"></div>
+    <p id="sub" aria-live="polite"></p>
+    <pre id="mrz" aria-hidden="true"></pre>
+    <i id="shade" aria-hidden="true"></i>
+    <button id="stamper" type="button" aria-label="Rubber stamp. Drag it onto a shape, or press it.">
+      <svg viewBox="0 0 200 280" aria-hidden="true">
+        <defs>
+          <linearGradient id="bake" x1="0" x2="1"><stop offset="0" stop-color="#0C0710"/><stop offset=".22" stop-color="#5B4C66"/><stop offset=".34" stop-color="#2A1C33"/><stop offset=".72" stop-color="#150C1B"/><stop offset=".92" stop-color="#4A3B55"/><stop offset="1" stop-color="#0C0710"/></linearGradient>
+          <linearGradient id="chrome" x1="0" x2="1"><stop offset="0" stop-color="#6C7787"/><stop offset=".2" stop-color="#F8FBFF"/><stop offset=".45" stop-color="#8D9AAC"/><stop offset=".6" stop-color="#E9F0F8"/><stop offset="1" stop-color="#566173"/></linearGradient>
+          <linearGradient id="deck" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4C3C58"/><stop offset=".25" stop-color="#231629"/><stop offset="1" stop-color="#0F0814"/></linearGradient>
+          <radialGradient id="shine" cx=".36" cy=".2" r=".4"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".4" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        </defs>
+        <path fill="url(#bake)" d="M100 8C56 8 40 40 46 74c5 28 30 34 33 62l-3 36h48l-3-36c3-28 28-34 33-62 6-34-10-66-54-66Z"/>
+        <path fill="url(#shine)" d="M100 8C56 8 40 40 46 74c5 28 30 34 33 62h42c3-28 28-34 33-62 6-34-10-66-54-66Z"/>
+        <path fill="url(#chrome)" d="M70 166h60v20H70ZM62 184h76v10H62Z"/>
+        <path fill="url(#deck)" d="M34 194h132q14 0 16 14l4 34H14l4-34q2-14 16-14Z"/>
+        <path fill="#8B7899" opacity=".5" d="M34 197h132q8 0 11 6H23q3-6 11-6Z"/>
+        <path fill="url(#chrome)" d="M12 242h176v7H12Z"/>
+        <path fill="#A3164A" d="M18 249h164v12q0 5-5 5H23q-5 0-5-5Z"/>
+      </svg>
+    </button>
+  </section>
+
+  <section id="again">
+    <h2>Real or bluffing?</h2>
+    <div id="bluff"></div>
+  </section>
+
+  <section id="break">
+    <h2>Try to fake one.</h2>
+    <div id="fake"></div>
+  </section>
+
+  <section id="end">
+    <now-you-know>
+      <p>A home test score proves little until someone watches you do it again.</p>
+      <p>About five quick questions expose most bluffers, even if you know nothing about the subject.</p>
+      <p>Alan Turing's team counted evidence the same way to read enemy messages, one small step at a time.</p>
+    </now-you-know>
+    <a class="more" href="how.html" data-touch>How it works</a>
+  </section>
+</main>
+<div id="room"></div>
+<script type="module" src="src/ui/main.js" onerror="document.getElementById('gain').textContent = 'Part of this page did not load. Check your connection and reload.'"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

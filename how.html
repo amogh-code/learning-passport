@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How it works: Learning Passport</title>
+<meta name="description" content="What a stamp holds, how three ahead becomes 27 to 1, what was tested and what it cannot tell you.">
+<meta name="theme-color" content="#FBE0E1">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/fonts/sofia-condensed.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="how">
+<main>
+  <section class="h-idea">
+    <a class="back" href="./#page" data-touch>Open the passport</a>
+    <h1>The test is inside the stamp.</h1>
+    <div class="inside">
+      <canvas id="sample" role="img" aria-label="A stamp"></canvas>
+      <ul>
+        <li><b>Seed</b><span>makes the same questions again</span></li>
+        <li><b>Answers</b><span>get marked again</span></li>
+        <li><b>Times</b><span>show the pace</span></li>
+        <li><b>Signature</b><span>breaks if anything changes</span></li>
+        <li class="no"><b>Score</b><span>is never stored, so it can't be edited</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="h-odds">
+    <h2>Three ahead is 27 to 1.</h2>
+    <p class="line">Right moves you up one, wrong moves you down one. Drag to see who gets through.</p>
+    <div class="bend">
+      <label for="skill">They can really solve <output id="said">25 in 100</output></label>
+      <input id="skill" type="range" min="5" max="95" step="5" value="25">
+      <div id="crowd" aria-hidden="true"></div>
+      <output id="rate" for="skill"></output>
+    </div>
+  </section>
+
+  <section class="h-watch">
+    <h2>A person vouches for the person.</h2>
+    <div class="duo">
+      <figure><svg viewBox="0 0 300 150" aria-hidden="true"><path class="s" d="M60 132c0-34 14-50 36-50s36 16 36 50Z"/><circle class="s" cx="96" cy="52" r="24"/><defs><pattern id="stripe" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="7" height="2.6" fill="#CF1F3A"/></pattern></defs><text class="n" x="176" y="132" fill="url(#stripe)" stroke="#CF1F3A" stroke-width="3">4</text></svg><figcaption>Alone: striped ink. The answers are right. Who gave them is open.</figcaption></figure>
+      <figure><svg viewBox="0 0 300 150" aria-hidden="true"><path class="s" d="M20 132c0-34 14-50 36-50s36 16 36 50Z"/><circle class="s" cx="56" cy="52" r="24"/><path class="g" d="M128 132c0-34 14-50 36-50s36 16 36 50Z"/><circle class="g" cx="164" cy="52" r="24"/><path class="l" d="M92 48q18-14 38 0q-20 14-38 0Z"/><circle class="s" cx="111" cy="48" r="5"/><text class="n" x="256" y="132" fill="#CF1F3A">4</text></svg><figcaption>Watched: solid ink. Someone saw them answer new questions, and signed.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="h-limits">
+    <h2>What it can't tell you.</h2>
+    <ul>
+      <li><b>Who was typing.</b> Or whether they had help. That is why someone should watch.</li>
+      <li><b>Your exact level.</b> With 100,000 simulated people it landed within one level 86% to 99% of the time, and more often too high than too low.</li>
+      <li><b>That my levels are fair.</b> Chess levels come from ratings by real players. The other five are my own ordering, not yet tried on real people.</li>
+      <li><b>That two people didn't lie together.</b> Ask again yourself.</li>
+      <li><b>That you'll do well at a job or in an exam.</b> It only shows these six small skills.</li>
+    </ul>
+  </section>
+
+  <section class="h-checked">
+    <h2>What I checked.</h2>
+    <dl>
+      <div><dt>9,000</dt><dd>programs run here and in real Python. No differences.</dd></div>
+      <div><dt>3%</dt><dd>of simulated bluffers who solve 1 in 4 still got a stamp.</dd></div>
+      <div><dt>0</dt><dd>forged stamps passed after changing any single byte of a real one.</dd></div>
+      <div><dt>0</dt><dd>real people have been measured yet. This is a game with honest maths, not a validated exam.</dd></div>
+    </dl>
+  </section>
+
+  <section class="h-sources">
+    <h2>Where it comes from.</h2>
+    <ul>
+      <li><a href="https://jhanley.biostat.mcgill.ca/bios601/CandH-ch0102/GoodOnTuring.pdf">Good, 1979</a> Turing added up evidence step by step in the war.</li>
+      <li><a href="https://dspace.mit.edu/bitstream/handle/1721.1/103814/18-466-spring-2003/contents/lecture-notes/c1s5.pdf">MIT notes on Wald's test</a> No rule this accurate needs fewer questions on average.</li>
+      <li><a href="https://personal.unizar.es/barrada/papers/18_SJP_Aguado.pdf">Aguado and others, 2018</a> 954 people retook a home test while watched. 13.8% were flagged.</li>
+      <li><a href="https://huggingface.co/datasets/Lichess/chess-puzzles">Lichess puzzles</a> 900 positions with ratings from real players. Free to use (CC0).</li>
+      <li><a href="https://www.naturalearthdata.com/">Natural Earth</a> Country outlines, Indian edition. Questions that depend on a disputed border are left out.</li>
+      <li><a href="https://www.w3.org/TR/2025/PR-vc-di-eddsa-20250320/">W3C signatures</a> The badge file follows this and Open Badges 3.0.</li>
+    </ul>
+    <a class="more" href="./#page" data-touch>Open the passport</a>
+  </section>
+</main>
+<script type="module" src="src/ui/how.js"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>
