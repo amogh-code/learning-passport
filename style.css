@@ -41,7 +41,7 @@ h1, h2 { font: 900 1em/.86 var(--head); letter-spacing: -.012em; text-wrap: bala
 .front { align-self: center; }
 #cover h1 { font-size: clamp(66px, min(9.6vw, 18.5vh), 190px); line-height: .84; }
 .foil { background: linear-gradient(105deg, #FFD9DF 5%, #FFF7E4 24%, #C9F4DC 46%, #C4E4FF 66%, #F6D2F4 88%); background-size: 180% 100%; background-position: var(--shine, 30%) 0; -webkit-background-clip: text; background-clip: text; color: transparent; }
-#cover .take { font-size: clamp(18px, 1.65vw, 26px); line-height: 1.32; margin-top: 3.4vh; max-width: 30em; }
+#cover .take { font-size: clamp(18px, 1.65vw, 26px); line-height: 1.32; margin-top: 3.4vh; max-width: 31em; text-wrap: balance; }
 .plates { list-style: none; padding: 0; display: grid; align-content: center; gap: 2.4vh; }
 .plates li { display: grid; grid-template-columns: min(15vw, 18.5vh, 230px) 1fr; align-items: center; gap: 1.6vw; font: 800 clamp(26px, 3.1vw, 50px)/.96 var(--head); text-wrap: balance; }
 .plates svg { width: 100%; display: block; }
@@ -55,8 +55,10 @@ h1, h2 { font: 900 1em/.86 var(--head); letter-spacing: -.012em; text-wrap: bala
 .hand { animation: press 3.6s infinite; } .plates li:first-child .print { animation: print 3.6s infinite; }
 @keyframes press { 0%, 22% { transform: none; } 30%, 36% { transform: translateY(21px); } 50%, 100% { transform: translateY(-1px); } }
 @keyframes print { 0%, 29% { opacity: 0; } 31%, 92% { opacity: 1; } 100% { opacity: 0; } }
-.pips .p { transform-box: fill-box; transform-origin: center; animation: pip 3.6s infinite; } .p1 { animation-delay: .3s !important; } .p2 { animation-delay: .8s !important; } .p3 { animation-delay: 1.3s !important; }
-@keyframes pip { 0%, 8% { scale: 0; } 14% { scale: 1.3; } 19%, 60% { scale: 1; opacity: 1; } 68%, 100% { scale: 1; opacity: 0; } }
+.pips .p { transform-box: fill-box; transform-origin: center; animation: p1 4s infinite; } .pips .p2 { animation-name: p2; } .pips .p3 { animation-name: p3; }
+@keyframes p1 { 0%, 8% { scale: 0; } 13% { scale: 1.3; } 17%, 86% { scale: 1; opacity: 1; } 94%, 100% { scale: 1; opacity: 0; } }
+@keyframes p2 { 0%, 26% { scale: 0; } 31% { scale: 1.3; } 35%, 86% { scale: 1; opacity: 1; } 94%, 100% { scale: 1; opacity: 0; } }
+@keyframes p3 { 0%, 44% { scale: 0; } 49% { scale: 1.3; } 53%, 86% { scale: 1; opacity: 1; } 94%, 100% { scale: 1; opacity: 0; } }
 .beam { animation: beam 3.6s infinite ease-in-out; } .ok { stroke-dasharray: 60; animation: ok 3.6s infinite; }
 @keyframes beam { 0% { transform: translateY(-14px); opacity: 1; } 34% { transform: translateY(20px); opacity: 1; } 40%, 100% { transform: translateY(20px); opacity: 0; } }
 @keyframes ok { 0%, 40% { stroke-dashoffset: 60; opacity: 1; } 54%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
@@ -194,7 +196,7 @@ now-you-know h2 { font-size: clamp(56px, 9vw, 150px); margin-bottom: .25em; } no
   #again, #break { padding-top: 48px; } #again h2, #break h2 { font-size: 15.6vw; margin-bottom: 20px; } #bluff { grid-template-columns: 1fr; gap: 14px; } .person { grid-template-columns: 38vw 1fr; align-items: center; } .frame { width: 38vw; padding: 7px; } .ruling { font-size: 42px; border-width: 4px; } .claim { font-size: 34px; } .scale { gap: 14px; } .ends { grid-template-columns: 1fr 1fr; } .rail { grid-column: 1 / -1; grid-row: 1; } .ends button { min-height: 62px; font-size: 32px; } .scale .row .go { width: 100%; min-height: 66px; font-size: 32px; order: 2; } .score { order: 1; min-height: 1.2em; } .odds { font-size: 60px; } .talk { min-height: 44px; } .talk i { width: 44px; height: 44px; }
   .ticket { grid-template-columns: 1fr; } .part { min-height: 52px; } #fake .row button { flex: 1; min-height: 60px; } now-you-know p { font-size: 32px; }
 }
-@media (max-height: 640px) and (min-width: 761px) { #call { font-size: min(17vw, 34vh); } #page { padding-bottom: 60px; } .pad button { height: 50px; } }
+@media (max-height: 760px) and (min-width: 761px) { #call { font-size: min(17vw, 30vh); } #slots { width: min(100%, 150vh); margin-top: 1vh; } #sub { min-height: 54px; margin-top: .6vh; } .pad button { height: 50px; } .typed { min-height: 62px; font-size: 48px; } .boardwrap { width: min(100%, 54vh); } .explain { gap: 10px 28px; } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .pips .p { scale: 1; } }
 @media print { nav, #stamper, #shade, #sub, #again, #break, #end, #cover { display: none !important; } }

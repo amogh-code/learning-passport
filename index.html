@@ -22,7 +22,7 @@
     <button id="skip" type="button" data-touch hidden>Skip</button>
     <div class="front">
       <h1 class="foil">A passport you fill by showing what you can do.</h1>
-      <p class="take">A certificate says you passed once. A stamp can be asked again.</p>
+      <p class="take">Our take: a certificate shows you passed once. A stamp lets anyone make you do it again.</p>
     </div>
     <ol class="plates">
       <li><svg viewBox="26 0 108 114" aria-hidden="true"><circle class="dash" cx="80" cy="84" r="24"/><circle class="print" cx="80" cy="84" r="24"/><path class="print" d="M80 73a7 7 0 1 1 3 10l-3 3v3M80 95v.1"/><g class="hand"><path class="fill" d="M80 6c-12 0-17 9-15 19 1 8 8 10 9 18v8h12v-8c1-8 8-10 9-18 2-10-3-19-15-19ZM54 51h52v13H54Z"/></g></svg>Press a stamp.</li>
@@ -87,7 +87,7 @@
   </section>
 </main>
 <div id="room"></div>
-<script type="module" src="src/ui/main.js" onerror="document.getElementById('gain').textContent = 'Part of this page did not load. Check your connection and reload.'"></script>
+<script type="module" src="src/ui/main.js" onerror="document.getElementById('gain').textContent = 'Part of this page did not load. Check your connection, then try again.'; const b = document.getElementById('start'); b.textContent = 'Try again'; b.onclick = () => location.reload()"></script>
 <script src="https://amogh-code.github.io/signature.js" defer></script>
 </body>
 </html>

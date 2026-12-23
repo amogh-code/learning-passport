@@ -133,6 +133,7 @@ function openCover(quick) {
 $('#start').onclick = () => openCover(false);
 $('#skip').onclick = () => openCover(true);
 $('#skip').hidden = !store.opened();
+addEventListener('keydown', (e) => { if (!document.documentElement.classList.contains('covered') || e.target.closest?.('#cover button')) return; if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); openCover(e.key === 'Escape'); } });
 function shut() { document.documentElement.classList.add('covered'); page.inert = true; }
 
 // ---------- sound ----------
