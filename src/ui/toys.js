@@ -86,6 +86,14 @@ export function makeSpecimen() {
   return signStamp(s, by);
 }
 
+// Two halves slip apart and stay apart.
+export function crack(box, canvas) {
+  slam(canvas, 1.06);
+  if (calm()) return;
+  const twin = canvas.cloneNode(); twin.getContext('2d').drawImage(canvas, 0, 0); twin.className = 'half'; box.querySelector('.half')?.remove(); box.append(twin);
+  spring({ from: 0, to: 1, stiffness: 160, damping: 9, onUpdate: (v) => { twin.style.translate = `${v * 11}px ${v * 9}px`; twin.style.rotate = `${v * 5}deg`; canvas.style.translate = `${-v * 5}px ${-v * 4}px`; } });
+}
+
 export function fake(host) {
   const real = makeSpecimen(), t = trackOf(real.track);
   let s = null;
@@ -112,14 +120,7 @@ export function fake(host) {
     stampBox.classList.toggle('sealed', r.good && r.witnessed); back.disabled = next.signature === real.signature && r.good; 
     out.className = `break ${r.good ? 'yes' : 'no'}`;
     out.textContent = !changed || !what ? 'This one is real. Tap any part to change it.' : r.good ? `${what} It holds.` : signed ? what : `${what} ${r.result === 'yes' && !r.signed ? 'The signature breaks.' : 'It breaks.'}`;
-    if (changed && !r.good) crack(stampBox); else if (changed) slam(canvas, 1.3);
-  }
-  function crack(box) {
-    slam(canvas, 1.06);
-    if (calm()) return;
-    // Two halves slip apart and stay apart.
-    const twin = canvas.cloneNode(); twin.getContext('2d').drawImage(canvas, 0, 0); twin.className = 'half'; box.querySelector('.half')?.remove(); box.append(twin);
-    spring({ from: 0, to: 1, stiffness: 160, damping: 9, onUpdate: (v) => { twin.style.translate = `${v * 11}px ${v * 9}px`; twin.style.rotate = `${v * 5}deg`; canvas.style.translate = `${-v * 5}px ${-v * 4}px`; } });
+    if (changed && !r.good) crack(stampBox, canvas); else if (changed) slam(canvas, 1.3);
   }
   function whole() { stampBox.querySelector('.half')?.remove(); canvas.style.translate = ''; }
   set({ ...real }, '');

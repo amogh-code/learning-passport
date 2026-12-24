@@ -10,7 +10,8 @@ import { signedBadge } from '../core/badge.js';
 import { qr } from '../core/qr.js';
 import * as store from './store.js';
 
-export const HOME = location.origin + location.pathname.replace(/index\.html$/, '');
+// Links always open the tool, whichever page made them.
+export const HOME = new URL('../../play.html', import.meta.url).href;
 export const linkOf = (s) => `${HOME}#${toCode(s)}`;
 
 export function paintCode(canvas, s, size) {
@@ -75,7 +76,7 @@ export function openCard(s, { onagain, onkeep } = {}) {
   const node = el('div.test.card', { role: 'dialog', 'aria-modal': 'true', 'aria-label': title, style: `--ink:${INK[t.key]};--tint:${TINT[t.key]}` },
     el('header', {}, el('h2', {}, title), el('button.shut', { type: 'button', 'aria-label': 'Close', 'data-touch': '', onclick: () => close() }, '✕')),
     el('div.board.show', {}, el('div.under-lamp', {}, sheet, light), el('div.side', {}, checks, r.good && el('div.scan', {}, code, el('p', {}, owned || onkeep ? 'The whole test is in here. Let someone scan it.' : t.can[r.level - 1])), el('div.row', {}, buttons))));
-  const close = openRoom(node, { onclose: () => { if (location.hash.length > 1) history.replaceState(null, '', HOME); } });
+  const close = openRoom(node, { onclose: () => { if (location.hash.length > 1) history.replaceState(null, '', location.pathname); } });
   if (r.good) paintCode(code, s, Math.min(230, innerWidth - 120));
   runChecks(checks, s, r);
   slam(canvas, 1.4);
@@ -94,7 +95,7 @@ async function runChecks(list, s, r) {
 }
 
 export function openTrouble(why) {
-  const close = openRoom(el('div.test.card', { role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Problem', style: '--ink:#CF1F3A;--tint:#FCE3E5' }, el('div.board.result', {}, el('div.end', {}, el('h2', {}, 'This stamp can\'t be read.'), el('p', {}, `${why}. Ask for the link or code again.`), el('button.go', { type: 'button', 'data-touch': '', autofocus: true, onclick: () => close() }, 'Open my passport')))), { onclose: () => history.replaceState(null, '', HOME) });
+  const close = openRoom(el('div.test.card', { role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Problem', style: '--ink:#CF1F3A;--tint:#FCE3E5' }, el('div.board.result', {}, el('div.end', {}, el('h2', {}, 'This stamp can\'t be read.'), el('p', {}, `${why}. Ask for the link or code again.`), el('button.go', { type: 'button', 'data-touch': '', autofocus: true, onclick: () => close() }, 'Open my passport')))), { onclose: () => history.replaceState(null, '', location.pathname) });
 }
 
 // Two people, one device: this one asks, the holder answers, and this one signs.

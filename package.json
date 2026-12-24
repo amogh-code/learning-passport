@@ -10,6 +10,9 @@
   "scripts": {
     "start": "python3 -m http.server 8080",
     "test": "node --test test/*.test.js",
-    "simulate": "node scripts/simulate.mjs"
+    "test:pages": "node test/pages.mjs",
+    "simulate": "node scripts/simulate.mjs",
+    "pictures": "node scripts/pictures.mjs",
+    "version": "node scripts/version.mjs"
   }
 }

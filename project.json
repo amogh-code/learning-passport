@@ -4,6 +4,7 @@
   "line": "A passport you fill by showing what you can do, one stamp at a time.",
   "section": "learn",
   "wow": 2,
+  "play": "play.html",
   "what": [
     "A passport you fill by showing what you can do.",
     "Press a stamp, solve fresh challenges until you are three ahead, and the ink is yours.",
@@ -31,7 +32,7 @@
   "research": [
     { "text": "Turing added up evidence step by step in the war. A stamp counts the same way.", "source": "I. J. Good, 1979", "url": "https://jhanley.biostat.mcgill.ca/bios601/CandH-ch0102/GoodOnTuring.pdf" },
     { "text": "No other rule this accurate needs fewer questions on average.", "source": "MIT notes on Wald's sequential test", "url": "https://dspace.mit.edu/bitstream/handle/1721.1/103814/18-466-spring-2003/contents/lecture-notes/c1s5.pdf" },
-    { "text": "954 people retook a home test while someone watched. 13.8% were flagged.", "source": "Aguado and others, 2018", "url": "https://personal.unizar.es/barrada/papers/18_SJP_Aguado.pdf" },
+    { "text": "954 job seekers took a test at home, then again while someone watched. 13.8% were flagged as suspected cheats.", "source": "Aguado and others, 2018", "url": "https://personal.unizar.es/barrada/papers/18_SJP_Aguado.pdf" },
     { "text": "900 chess positions with difficulty ratings from real players.", "source": "Lichess puzzles", "url": "https://huggingface.co/datasets/Lichess/chess-puzzles" },
     { "text": "The badge file follows this way of signing.", "source": "W3C Data Integrity EdDSA", "url": "https://www.w3.org/TR/2025/PR-vc-di-eddsa-20250320/" }
   ],
@@ -47,10 +48,11 @@
     "Alan Turing's team counted evidence the same way to read enemy messages, one small step at a time."
   ],
   "pictures": [
-    { "src": "shots/page.jpg", "say": "Stamp yourself." },
-    { "src": "shots/chess.jpg", "say": "Now earn it." },
-    { "src": "shots/fold.jpg", "say": "Wrong? Watch it unfold." },
-    { "src": "shots/lamp.jpg", "say": "The test, hidden in the ink." },
-    { "src": "shots/bluff.jpg", "say": "Real or bluffing?" }
+    { "src": "shots/page.jpg", "say": "A passport you fill by showing what you can do." },
+    { "src": "shots/step-stamp.webp", "say": "Stamp yourself." },
+    { "src": "shots/step-solve.webp", "say": "Now earn it." },
+    { "src": "shots/step-miss.webp", "say": "Wrong? Watch it unfold." },
+    { "src": "shots/step-show.webp", "say": "Anyone can run your test again." },
+    { "src": "shots/door-made.webp", "say": "This whole stamp is 180 bytes." }
   ]
 }

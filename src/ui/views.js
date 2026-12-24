@@ -26,7 +26,7 @@ function player(total, show, { pace = 900, label = 'step' } = {}) {
 
 // ---------- maths ----------
 
-function triangle([a, b, c]) {
+export function triangle([a, b, c]) {
   const q = (v) => (v === '?' ? 'ask' : '');
   return svg('svg', { viewBox: '0 0 260 170', class: 'triangle', role: 'img', 'aria-label': `Right triangle with sides ${a}, ${b} and long side ${c}` },
     svg('path', { d: 'M40 20V140H230Z' }), svg('path', { d: 'M40 124H56V140', class: 'thin' }),

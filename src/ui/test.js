@@ -62,7 +62,9 @@ export function takeTest({ track: id, mode = 'climb', start = 1, live = null, on
   function ask() {
     stopAll();
     const c = challenge(s, s.answers.length, race.level), host = el('div.view');
-    board.replaceChildren(host); say.textContent = ''; say.className = 'verdict'; busy = false;
+    board.replaceChildren(host); busy = false;
+    // The one rule, said once, on the first question of a skill.
+    const newcomer = !live && s.tries === 1 && !s.answers.length; say.textContent = newcomer ? 'Get three ahead.' : ''; say.className = `verdict${newcomer ? ' hint' : ''}`;
     view = VIEWS[track.key](host, c, { submit: (text) => answer(c, text) });
     if (!calm()) spring({ from: 26, to: 0, stiffness: 260, damping: 20, onUpdate: (v) => { host.style.translate = `0 ${v}px`; }, onDone: () => { host.style.translate = ''; } });
     t0 = performance.now(); away = 0; time.classList.remove('low'); node.scrollTop = 0;
@@ -102,7 +104,7 @@ export function takeTest({ track: id, mode = 'climb', start = 1, live = null, on
       const lower = Math.max(1, level - 1);
       board.replaceChildren(el('div.end', {},
         el('h2', {}, result === 'unsure' ? 'Too close to call.' : 'Not yet.'),
-        el('p', {}, result === 'unsure' ? `${n} challenges and still on the edge of level ${level}.` : `Level ${level} fell three behind.`),
+        el('p', {}, result === 'unsure' ? `${n} challenges and still on the edge of level ${level}.` : `Three more misses than hits at level ${level}.`),
         el('div.row', {}, el('button.go', { type: 'button', 'data-touch': '', autofocus: true, onclick: () => again({ mode: 'climb', start: mode === 'race' ? lower : 1 }) }, 'Go again'), el('button', { type: 'button', 'data-touch': '', onclick: close }, 'Back'))));
       board.querySelector('.go').focus({ preventScroll: true });
       return;

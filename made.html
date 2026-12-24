@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How it's made: Learning Passport</title>
+<meta name="description" content="A stamp opened up: its bytes, the seed that makes the questions, the odds, the checks and the trade-offs.">
+<meta name="theme-color" content="#1C0A4A">
+<meta property="og:title" content="How it's made: Learning Passport">
+<meta property="og:description" content="A stamp opened up: its bytes, the seed that makes the questions, the odds, the checks and the trade-offs.">
+<meta property="og:image" content="https://amogh-code.github.io/learning-passport/shots/page.jpg">
+<meta property="og:url" content="https://amogh-code.github.io/learning-passport/made.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/fonts/sofia-condensed.woff2" as="font" type="font/woff2" crossorigin>
+<script type="importmap">{"imports":{"./src/core/badge.js":"./src/core/badge.js?v=9207ddfd","./src/core/qr.js":"./src/core/qr.js?v=0a2ccf05","./src/core/race.js":"./src/core/race.js?v=81abe823","./src/core/rng.js":"./src/core/rng.js?v=6aa786fc","./src/core/squeeze.js":"./src/core/squeeze.js?v=210cf2b6","./src/core/stamp.js":"./src/core/stamp.js?v=133aabaa","./src/core/text.js":"./src/core/text.js?v=79bf0fee","./src/site/about.js":"./src/site/about.js?v=82ca5805","./src/site/common.js":"./src/site/common.js?v=1346913d","./src/site/home.js":"./src/site/home.js?v=f4c674a1","./src/site/made.js":"./src/site/made.js?v=4e5bc5a5","./src/site/product.js":"./src/site/product.js?v=fb931504","./src/site/show.js":"./src/site/show.js?v=054cbfa3","./src/site/walk.js":"./src/site/walk.js?v=6a2fd370","./src/tracks/chess-data.js":"./src/tracks/chess-data.js?v=47d99aa5","./src/tracks/chess-rules.js":"./src/tracks/chess-rules.js?v=219f32aa","./src/tracks/chess.js":"./src/tracks/chess.js?v=1399a277","./src/tracks/code.js":"./src/tracks/code.js?v=e6f1a7c0","./src/tracks/ear.js":"./src/tracks/ear.js?v=89c56b0d","./src/tracks/fold.js":"./src/tracks/fold.js?v=c7776fb0","./src/tracks/index.js":"./src/tracks/index.js?v=11f8ac8f","./src/tracks/map-data.js":"./src/tracks/map-data.js?v=22a5ca0c","./src/tracks/map.js":"./src/tracks/map.js?v=ebd5bae6","./src/tracks/maths.js":"./src/tracks/maths.js?v=de97d21d","./src/tracks/py.js":"./src/tracks/py.js?v=dba1a0cb","./src/ui/card.js":"./src/ui/card.js?v=d786e406","./src/ui/ink.js":"./src/ui/ink.js?v=e819fd2b","./src/ui/kit.js":"./src/ui/kit.js?v=b088708c","./src/ui/main.js":"./src/ui/main.js?v=797bfd18","./src/ui/marks.js":"./src/ui/marks.js?v=50d4bbb6","./src/ui/paper.js":"./src/ui/paper.js?v=375e9720","./src/ui/pieces.js":"./src/ui/pieces.js?v=bb95933c","./src/ui/store.js":"./src/ui/store.js?v=1f000ebd","./src/ui/test.js":"./src/ui/test.js?v=1db028ff","./src/ui/toys.js":"./src/ui/toys.js?v=3e50b68d","./src/ui/views.js":"./src/ui/views.js?v=71ed04d0","./src/ui/world.js":"./src/ui/world.js?v=d89b40ed","./src/vendor/noble.js":"./src/vendor/noble.js?v=cd40bd86"}}</script>
+<link rel="stylesheet" href="style.css?v=ff13768d">
+<link rel="stylesheet" href="site.css?v=2008d467">
+<link rel="prefetch" href="play.html">
+</head>
+<body class="site made">
+<nav class="edge" aria-label="Pages">
+  <div class="ground"></div>
+  <a href="./" data-page="home"><svg viewBox="0 0 112 88" aria-hidden="true"><path class="out" d="M34 4h44l30 24v32L78 84H34L4 60V28Z"/><path class="in" d="M34 4h44l30 24v32L78 84H34L4 60V28Z"/></svg><span>Home</span></a>
+  <a href="product.html" data-page="product"><svg viewBox="0 0 112 88" aria-hidden="true"><path class="out" d="M56 6c30 0 52 16 52 38S86 82 56 82 4 66 4 44 26 6 56 6Z"/><path class="in" d="M56 6c30 0 52 16 52 38S86 82 56 82 4 66 4 44 26 6 56 6Z"/></svg><span>Product</span></a>
+  <a href="about.html" data-page="about"><svg viewBox="0 0 112 88" aria-hidden="true"><path class="out" d="M56 2 109 44 56 86 3 44Z"/><path class="in" d="M56 2 109 44 56 86 3 44Z"/></svg><span>About</span></a>
+  <a href="made.html" data-page="made" aria-current="page"><svg viewBox="0 0 112 88" aria-hidden="true"><path class="out" d="M16 8h80q10 0 10 10v52q0 10-10 10H16Q6 80 6 70V18Q6 8 16 8Z"/><path class="in" d="M16 8h80q10 0 10 10v52q0 10-10 10H16Q6 80 6 70V18Q6 8 16 8Z"/></svg><span>How it's made</span></a>
+  <a class="begin" href="play.html" data-touch>Start</a>
+</nav>
+
+<main>
+  <section class="bytes">
+    <h1>This is a whole stamp. Break it.</h1>
+    <div class="open">
+      <div id="cells" role="group" aria-label="Every byte of a real stamp"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <p id="verdict" aria-live="polite"></p>
+  </section>
+
+  <section class="seed">
+    <h2>One seed makes every question.</h2>
+    <div class="grow">
+      <button type="button" id="reseed" data-touch><small>Seed</small><b></b><span>New seed</span></button>
+      <div id="grown"></div>
+    </div>
+    <p class="line" id="took" aria-live="polite"></p>
+  </section>
+
+  <section class="odds-of">
+    <h2>Three ahead is 27 to 1.</h2>
+    <div class="bend-it">
+      <div><label for="skill">They really solve <output id="said">25 in 100</output></label><input id="skill" type="range" min="5" max="95" step="5" value="25">
+        <p id="rate" aria-live="polite"></p>
+        <ul class="triple"><li><b>×3</b> right</li><li><b>÷3</b> wrong</li><li><b>27</b> stamp</li></ul></div>
+      <canvas class="walk" role="img" aria-label="A hundred people of that skill taking the test"></canvas>
+    </div>
+  </section>
+
+  <section class="between">
+    <h2>No server. Two phones.</h2>
+    <svg viewBox="0 0 900 300" role="img" aria-label="Your phone makes a stamp and shows a code. Another phone reads it, makes the same questions again and marks them again. No server in between.">
+      <defs><path id="travel" d="M250 150C340 60 560 60 650 150"/><path id="back" d="M650 180C560 270 340 270 250 180"/></defs>
+      <g class="cloud"><path d="M396 150a30 30 0 0 1 14-56 44 44 0 0 1 82-6 32 32 0 0 1 14 62Z"/><path class="strike" d="M384 164 520 70"/></g>
+      <g class="phone"><rect x="130" y="40" width="120" height="220" rx="18"/><path class="q" d="M158 90h26v26h-26ZM196 90h26v26h-26ZM158 128h26v26h-26ZM200 132h8v8h-8ZM212 144h8v8h-8Z"/><text x="190" y="210">You</text></g>
+      <g class="phone"><rect x="650" y="40" width="120" height="220" rx="18"/><path class="ok" d="M682 122l20 20 38-42"/><text x="710" y="210">Anyone</text></g>
+      <path class="way" d="M250 150C340 60 560 60 650 150"/><path class="way" d="M650 180C560 270 340 270 250 180"/>
+      <circle r="11" class="p1"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#travel"/></animateMotion></circle><circle r="11" class="p2"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite"><mpath href="#back"/></animateMotion></circle>
+      <text class="w" x="450" y="40">stamp</text><text class="w" x="450" y="285">new questions</text>
+    </svg>
+    <ul class="stack"><li><b>JavaScript modules</b><span>plain files, no build</span></li><li><b>Ed25519</b><span>seals the stamp</span></li><li><b>Canvas and SVG</b><span>ink, paper, map</span></li><li><b>Web Audio</b><span>a piano without recordings</span></li></ul>
+  </section>
+
+  <section class="same">
+    <h2>Here. Known. Same.</h2>
+    <table>
+      <thead><tr><th></th><th>Here</th><th>Known</th></tr></thead>
+      <tbody>
+        <tr><th>Chess games, 4 moves deep <button type="button" id="count" data-touch>Count now</button></th><td id="counted">197,281</td><td>197,281</td></tr>
+        <tr><th>Python programs that match</th><td>9,000</td><td>9,000</td></tr>
+        <tr><th>QR codes another reader reads</th><td>300</td><td>300</td></tr>
+        <tr><th>Simulated bluffers stamped, per 100</th><td>3.3</td><td>3.4</td></tr>
+        <tr class="no"><th>Levels tried on real people</th><td>0</td><td>not yet</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real">
+    <h2>Players rated 900 puzzles.</h2>
+    <canvas id="ratings" role="img" aria-label="900 chess puzzles by rating, in six groups from about 700 to 2200"></canvas>
+    <p class="line">Real data sets the chess levels. The other five are my own order.</p>
+  </section>
+
+  <section class="cost">
+    <h2>What I chose. What it cost.</h2>
+    <dl>
+      <div><dt>No server</dt><dd class="win">Nobody can take your stamps down.</dd><dd class="pay">Clear your browser and they are gone.</dd></div>
+      <div><dt>No score inside</dt><dd class="win">There is nothing to edit.</dd><dd class="pay">Old question makers can never be deleted.</dd></div>
+      <div><dt>Three ahead</dt><dd class="win">About 5 questions settle one level.</dd><dd class="pay">The exact level stays rough.</dd></div>
+      <div><dt>Anyone can self-stamp</dt><dd class="win">You can start in one second.</dd><dd class="pay">It stays striped until someone watches.</dd></div>
+      <div><dt>Own small Python</dt><dd class="win">Programs run safely in the page.</dd><dd class="pay">Only the parts the questions need.</dd></div>
+    </dl>
+    <details><summary>Sources</summary><ul>
+      <li><a href="https://jhanley.biostat.mcgill.ca/bios601/CandH-ch0102/GoodOnTuring.pdf">Good, 1979</a> Turing added up evidence step by step in the war.</li>
+      <li><a href="https://dspace.mit.edu/bitstream/handle/1721.1/103814/18-466-spring-2003/contents/lecture-notes/c1s5.pdf">MIT notes on Wald's test</a> No rule this accurate needs fewer questions on average.</li>
+      <li><a href="https://personal.unizar.es/barrada/papers/18_SJP_Aguado.pdf">Aguado and others, 2018</a> 954 people retook a home test while watched. 13.8% were flagged.</li>
+      <li><a href="https://huggingface.co/datasets/Lichess/chess-puzzles">Lichess puzzles</a> 900 positions with ratings from real players. Free to use (CC0).</li>
+      <li><a href="https://www.naturalearthdata.com/">Natural Earth</a> Country outlines, Indian edition. Questions that depend on a disputed border are left out.</li>
+      <li><a href="https://www.w3.org/TR/2025/PR-vc-di-eddsa-20250320/">W3C signatures</a> The badge file follows this and Open Badges 3.0.</li>
+      <li><a href="https://github.com/paulmillr/noble-ed25519">noble cryptography</a> The signature code, by Paul Miller. MIT licence.</li>
+    </ul></details>
+  </section>
+
+  <section class="last">
+    <h2 class="foil">Now make a real one.</h2>
+    <a class="big-start" href="play.html" data-touch>Start</a>
+  </section>
+</main>
+<script type="module" src="src/site/made.js?v=4e5bc5a5"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

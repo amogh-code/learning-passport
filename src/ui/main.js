@@ -43,6 +43,7 @@ function earn(id, how = {}) {
 }
 function landed(id, s) {
   const { canvas, t } = cells.find((c) => c.t.id === id);
+  scrollTo({ top: 0, behavior: 'instant' });
   setTimeout(() => { paint(); slam(canvas, 2); }, 60);
   const it = inspect(s);
   tell(`${t.name}, level ${it.level}. Striped, because nobody watched.`, 'Show someone', () => openCard(store.best(id).s));
@@ -120,22 +121,6 @@ stamper.addEventListener('pointerup', drop); stamper.addEventListener('pointerca
 stamper.addEventListener('click', (e) => { if (!e.detail && !acting) nextEmpty(); });
 const nextEmpty = () => { const c = cells.find((x) => !store.claimed(x.t.id) && !store.best(x.t.id)) || cells.find((x) => !store.best(x.t.id)) || cells[0]; press(c.t.id); };
 
-// ---------- the cover ----------
-
-const cover = $('#cover');
-function openCover(quick) {
-  store.open(); page.inert = false; document.documentElement.classList.remove('covered');
-  const end = () => { cover.hidden = true; };
-  if (quick || calm()) return end();
-  thud(); cover.classList.add('opening'); setTimeout(end, 1150);
-  setTimeout(() => { if (!acting && !grab) { P.vz = 9; P.vx = -260; wake(); } }, 1000);
-}
-$('#start').onclick = () => openCover(false);
-$('#skip').onclick = () => openCover(true);
-$('#skip').hidden = !store.opened();
-addEventListener('keydown', (e) => { if (!document.documentElement.classList.contains('covered') || e.target.closest?.('#cover button')) return; if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); openCover(e.key === 'Escape'); } });
-function shut() { document.documentElement.classList.add('covered'); page.inert = true; }
-
 // ---------- sound ----------
 
 const voice = $('#sound');
@@ -146,27 +131,26 @@ hush();
 // ---------- links with a stamp inside ----------
 
 function route() {
-  const code = location.hash.slice(1);
-  if (code === 'page') { openCover(true); return true; }
-  if (code.length < 40) return false;
-  openCover(true);
+  const code = location.hash.slice(1), track = TRACKS.find((t) => t.key === code);
+  const clean = () => history.replaceState(null, '', location.pathname);
+  if (track) { clean(); store.claim(track.id); paint(track.id); return earn(track.id); }
+  if (code.length < 40) return code && document.getElementById(code)?.scrollIntoView();
   let s;
-  try { s = /^\d+$/.test(code) ? unpack(fromDigits(code)) : fromCode(code); } catch (e) { openTrouble(e.message.startsWith('This') || e.message.startsWith('That') ? e.message : 'The code is damaged'); return true; }
+  try { s = /^\d+$/.test(code) ? unpack(fromDigits(code)) : fromCode(code); } catch (e) { return openTrouble(e.message.startsWith('This') || e.message.startsWith('That') ? e.message : 'The code is damaged'); }
   const mine = store.isMe(s.holder), r = inspect(s), had = store.best(s.track);
   const novel = mine && r.good && (!had || hex(had.s.signature) !== hex(s.signature));
   openCard(s, { onkeep: novel ? () => { store.keep(s); setTimeout(() => { paint(); slam(cells.find((c) => c.t.id === s.track).canvas, 2); tell(r.witnessed ? `Solid ink. ${s.witness.name} watched.` : 'Kept.'); }, 60); } : undefined });
-  return true;
 }
 
 // ---------- start ----------
 
+history.scrollRestoration = 'manual';
 document.documentElement.style.setProperty('--paper', `url(${paintPaper(hex(store.me))})`);
 tell(small.matches ? 'Drag the stamp up onto a shape.' : 'Drag the stamp onto a shape.');
-if (!route()) { if (cover.hidden) page.inert = false; else shut(); }
+route();
 addEventListener('hashchange', route);
 addEventListener('load', () => tuck(document.documentElement.classList.contains('busy')));
 addEventListener('keydown', (e) => { if (/^[1-6]$/.test(e.key) && !page.inert && !e.ctrlKey && !e.metaKey && !e.target.closest('input') && !document.documentElement.classList.contains('busy') && scrollY < innerHeight / 2) pick(cells[e.key - 1].t.id); });
-if (window.early) openCover(false);
 const ready = () => paint();
 document.fonts.load('800 20px "Sofia Cond"').then(() => document.fonts.ready).then(ready, ready);
 let size = innerWidth;

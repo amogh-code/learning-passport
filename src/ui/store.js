@@ -22,8 +22,6 @@ export function setName(n) { data.name = n.trim().slice(0, 40); save(); }
 
 export const sound = () => !!data.sound;
 export function setSound(on) { data.sound = on; save(); }
-export const opened = () => !!data.opened;
-export function open() { data.opened = true; save(); }
 
 export const triesOf = (id) => data.tries[id] || 0;
 export function countTry(id) { data.tries[id] = triesOf(id) + 1; save(); return data.tries[id]; }
